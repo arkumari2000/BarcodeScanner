@@ -8,10 +8,13 @@
 import SwiftUI
 
 struct BarcodeScannerView: View {
+    
+    @State private var scannedCode = ""
+    
     var body: some View {
         NavigationView {
             VStack {
-                ScannerView()
+                ScannerView(scannedCode: $scannedCode)
                     .frame(maxWidth: .infinity, maxHeight: 300)
                 
                 Spacer().frame(height: 60)
@@ -19,10 +22,10 @@ struct BarcodeScannerView: View {
                 Label("Barcode Scanned:", systemImage: "barcode.viewfinder")
                     .font(.title)
                 
-                Text("Not Scanned Yet")
+                Text(scannedCode.isEmpty ? "Not Scanned Yet" : scannedCode)
                     .bold()
                     .font(.largeTitle)
-                    .foregroundColor(.green)
+                    .foregroundColor(scannedCode.isEmpty ? .red : .green)
                     .padding()
                 
             }
