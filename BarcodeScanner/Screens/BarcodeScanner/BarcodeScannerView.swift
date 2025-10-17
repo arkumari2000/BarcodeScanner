@@ -9,12 +9,12 @@ import SwiftUI
 
 struct BarcodeScannerView: View {
     
-    @State private var scannedCode = ""
+    @StateObject var viewModel = BarcodeScannerViewModel()
     
     var body: some View {
         NavigationView {
             VStack {
-                ScannerView(scannedCode: $scannedCode)
+                ScannerView(scannedCode: $viewModel.scannedCode, alertItem: $viewModel.alertItem)
                     .frame(maxWidth: .infinity, maxHeight: 300)
                 
                 Spacer().frame(height: 60)
@@ -22,14 +22,19 @@ struct BarcodeScannerView: View {
                 Label("Barcode Scanned:", systemImage: "barcode.viewfinder")
                     .font(.title)
                 
-                Text(scannedCode.isEmpty ? "Not Scanned Yet" : scannedCode)
+                Text(viewModel.statusText)
                     .bold()
                     .font(.largeTitle)
-                    .foregroundColor(scannedCode.isEmpty ? .red : .green)
+                    .foregroundColor(viewModel.statusColor)
                     .padding()
                 
             }
             .navigationTitle("Barcode Scanner")
+            .alert(item: $viewModel.alertItem) { alertItem in
+                Alert(title: Text(alertItem.title),
+                      message: Text(alertItem.message),
+                      dismissButton: alertItem.button)
+            }
         }
     }
 }

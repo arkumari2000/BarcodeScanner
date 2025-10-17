@@ -10,6 +10,7 @@ import SwiftUI
 struct ScannerView: UIViewControllerRepresentable {
     
     @Binding var scannedCode: String
+    @Binding var alertItem: AlertItem?
 
     func makeUIViewController(context: Context) -> ScannerVC {
         ScannerVC(scannerDelegate: context.coordinator)
@@ -35,11 +36,19 @@ struct ScannerView: UIViewControllerRepresentable {
         }
         
         func didSurface(error: CameraError) {
-            print(error)
+            switch error {
+            case .invalidDeviceInput:
+                scannerView.alertItem = AlertContext().invalidDeviceType
+            case .invalidScannedValue:
+                scannerView.alertItem = AlertContext().invalidScanType
+            }
         }
     }
 }
 
 #Preview {
-    ScannerView(scannedCode: .constant("12323r43r43nrwenfsdc"))
+    ScannerView(scannedCode: .constant("12323r43r43nrwenfsdc"),
+                alertItem: .constant(AlertItem(title: "XYZ",
+                                               message: "XYASA",
+                                               button: .default(Text("OK")))))
 }
